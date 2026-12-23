@@ -1,0 +1,24 @@
+{
+  "hooks": [
+    {
+      "id": "protect-secrets",
+      "description": "Deny tool calls that touch SSH keys, dotenv files or cloud credentials.",
+      "event": "PreToolUse",
+      "matcher": "",
+      "command": ["{python}", "{root}/protect_secrets.py"],
+      "on_failure": "block",
+      "agents": ["claude", "codex", "gemini", "antigravity"],
+      "timeout": 10
+    },
+    {
+      "id": "fixed-rules",
+      "description": "Re-inject a short list of rules after the context is compacted.",
+      "event": "SessionStart",
+      "matcher": "compact",
+      "command": ["{python}", "{root}/context.py", "{root}/rules.md"],
+      "on_failure": "continue",
+      "agents": ["claude", "codex"],
+      "timeout": 10
+    }
+  ]
+}
