@@ -1,0 +1,20 @@
+name: macos
+
+# Apart from the main tests: GitHub often cancels macOS jobs when it has no free machines.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [macos-latest]
+        python: ["3.10", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -t . -v
